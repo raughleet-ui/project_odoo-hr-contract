@@ -1,0 +1,14 @@
+<odoo>
+    <data>
+        <menuitem
+                name="Quản Lý Nhân Sự"
+                id="hrm_custom_menu_root"
+                web_icon="hrm_custom,static/description/icon.png"
+                sequence="10"/>
+
+        <menuitem id="menu_hr_training_root" name="Quản lý đào tạo nhân sự" parent="hrm_custom_menu_root" sequence="10" />
+
+        <menuitem id="menu_hr_benefit_root" name="Phúc lợi &amp; Bảo hiểm" parent="hrm_custom_menu_root" sequence="60"/>
+
+    </data>
+</odoo>

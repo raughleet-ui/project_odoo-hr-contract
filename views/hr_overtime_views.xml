@@ -1,0 +1,119 @@
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<odoo>
+    <data>
+        <record id="view_hr_attendance_extend_pivot" model="ir.ui.view">
+            <field name="name">hr.attendance.extend.view.pivot</field>
+            <field name="model">hr.attendance</field>
+            <field name="inherit_id" ref="hr_attendance.hr_attendance_view_pivot"/>
+            <field name="arch" type="xml">
+                <xpath expr="//pivot" position="inside">
+                    <field name="attendance_reason"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_hr_leave_calendar" model="ir.ui.view">
+            <field name="name">hr.leave.request.calender</field>
+            <field name="model">hr.leave</field>
+            <field name="inherit_id" ref="hr_holidays.hr_leave_view_dashboard"/>
+            <field name="arch" type="xml">
+                <xpath expr="//calendar" position="inside">
+                    <field name="employee_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_hr_attendance_calendar_fake" model="ir.ui.view">
+            <field name="name">hr.attendance.calendar.fake</field>
+            <field name="model">hr.attendance</field>
+            <field name="arch" type="xml">
+                <calendar date_start="check_in" date_stop="check_out" string="Điểm danh">
+                    <field name="employee_id"/>
+                </calendar>
+            </field>
+        </record>
+
+        <record id="action_hr_leave_calendar" model="ir.actions.act_window">
+            <field name="name">Nghỉ phép</field>
+            <field name="res_model">hr.leave</field>
+            <field name="view_mode">tree,calendar,form</field>
+        </record>
+
+        <record id="action_hr_attendance_extend" model="ir.actions.act_window">
+            <field name="name">Chấm công</field>
+            <field name="res_model">hr.attendance</field>
+            <field name="view_mode">tree,pivot,form</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Create your first record</p>
+            </field>
+        </record>
+
+        <record id="view_hr_overtime_form" model="ir.ui.view">
+            <field name="name">hr.overtime.form</field>
+            <field name="model">hr.overtime.request</field>
+            <field name="arch" type="xml">
+                <form string="Tăng ca">
+                    <header>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,submitted,approved,rejected,done"/>
+                        <button name="action_submitted" string="Nộp đơn" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                        <button name="action_approved" string="Duyệt" type="object" class="btn-success" invisible="state != 'submitted'"/>
+                        <button name="action_rejected" string="Từ chối" type="object" class="btn-danger" invisible="state != 'submitted'"/>
+                        <button name="action_done" string="Hoàn thành" type="object" class="btn-info" invisible="state not in ['approved', 'rejected']"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="date"/>
+                            <field name="hours_requested"/>
+                            <field name="hours_actual"/>
+                            <field name="approver_id"/>
+                            <field name="approved_date"/>
+                            <field name="reason"/>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_overtime_tree" model="ir.ui.view">
+            <field name="name">hr.overtime.tree</field>
+            <field name="model">hr.overtime.request</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="employee_id"/>
+                    <field name="date"/>
+                    <field name="hours_requested"/>
+                    <field name="hours_actual"/>
+                    <field name="reason"/>
+                    <field name="approver_id"/>
+                    <field name="state" widget="badge"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_hr_overtime" model="ir.actions.act_window">
+            <field name="name">Tăng ca</field>
+            <field name="res_model">hr.overtime.request</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Create your first record</p>
+            </field>
+        </record>
+
+        <menuitem id="attendance_and_leave_menu_root" parent="hrm_custom_menu_root" name="Chấm Công &amp; Nghỉ Phép" sequence="41"/>
+
+        <menuitem name="Chấm Công" id="attendance_menu" parent="attendance_and_leave_menu_root"
+                  action="action_hr_attendance_extend" sequence="12"/>
+
+        <menuitem name="Nghỉ phép" id="leave_menu" parent="attendance_and_leave_menu_root"
+                  action="action_hr_leave_calendar" sequence="10"/>
+
+        <menuitem id="overtime_menu" name="Tăng ca" parent="attendance_and_leave_menu_root" sequence="21"
+                  action="action_hr_overtime"/>
+
+    </data>
+</odoo>

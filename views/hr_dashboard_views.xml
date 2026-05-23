@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dashboard view - Pivot chi phí theo tháng -->
+    <record id="view_hr_training_dashboard_pivot" model="ir.ui.view">
+        <field name="name">hr.training.enrollment.pivot</field>
+        <field name="model">hr.training.enrollment</field>
+        <field name="arch" type="xml">
+            <pivot string="Chi phí đào tạo theo tháng">
+                <field name="scheduled_date" interval="month" type="row"/>
+                <field name="cost_actual" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Graph view - Tỷ lệ hoàn thành -->
+    <record id="view_hr_training_dashboard_graph" model="ir.ui.view">
+        <field name="name">hr.training.enrollment.graph</field>
+        <field name="model">hr.training.enrollment</field>
+        <field name="arch" type="xml">
+            <graph string="Tỷ lệ hoàn thành theo chương trình" type="bar">
+                <field name="program_id"/>
+                <field name="state"/>
+                <field name="employee_id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Dashboard action -->
+    <record id="action_hr_training_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard Đào tạo</field>
+        <field name="res_model">hr.training.enrollment</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="view_id" ref="view_hr_training_dashboard_pivot"/>
+        <field name="help" type="html">
+            <p>Thống kê chi phí và tỷ lệ hoàn thành các khóa đào tạo</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_hr_training_dashboard" name="Dashboard" parent="menu_hr_training_root" action="action_hr_training_dashboard" sequence="40"/>
+</odoo>
