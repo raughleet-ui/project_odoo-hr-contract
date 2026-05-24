@@ -61,5 +61,74 @@
             <field name="perm_unlink" eval="False"/>
         </record>
 
+        <record id="hr_employee_rule_hr_officer" model="ir.rule">
+            <field name="name">HR Employee: HR Officer sees all records</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_hr_officer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="hr_benefit_enrollment_rule_user" model="ir.rule">
+            <field name="name">HR Benefit Enrollment: User sees own records</field>
+            <field name="model_id" ref="hrm_custom.model_hr_benefit_enrollment"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_user'))]"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_benefit_enrollment_rule_manager" model="ir.rule">
+            <field name="name">HR Benefit Enrollment: Manager sees team</field>
+            <field name="model_id" ref="hrm_custom.model_hr_benefit_enrollment"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_manager'))]"/>
+            <field name="domain_force">['|', ('employee_id.parent_id.user_id', '=', user.id), ('employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_benefit_enrollment_rule_hr_officer" model="ir.rule">
+            <field name="name">HR Benefit Enrollment: HR Officer sees all</field>
+            <field name="model_id" ref="hrm_custom.model_hr_benefit_enrollment"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_hr_officer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <record id="hr_benefit_dependent_rule_user" model="ir.rule">
+            <field name="name">HR Benefit Dependent: User sees own records</field>
+            <field name="model_id" ref="hrm_custom.model_hr_benefit_dependent"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_user'))]"/>
+            <field name="domain_force">[('enrollment_id.employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_benefit_dependent_rule_manager" model="ir.rule">
+            <field name="name">HR Benefit Dependent: Manager sees team</field>
+            <field name="model_id" ref="hrm_custom.model_hr_benefit_dependent"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_manager'))]"/>
+            <field name="domain_force">['|', ('enrollment_id.employee_id.parent_id.user_id', '=', user.id), ('enrollment_id.employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_benefit_dependent_rule_hr_officer" model="ir.rule">
+            <field name="name">HR Benefit Dependent: HR Officer sees all</field>
+            <field name="model_id" ref="hrm_custom.model_hr_benefit_dependent"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_hr_officer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
     </data>
 </odoo>

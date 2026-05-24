@@ -51,7 +51,7 @@
                             </tree>
                         </field>
                     </page>
-                    <page string="Ghi chú nội bộ" name="internal_note_page" groups="hrm_custom.group_hrm_hr_officer, hrm_custom.group_hrm_manager, hrm_custom.admin">
+                    <page string="Ghi chú nội bộ" name="internal_note_page" groups="hrm_custom.group_hrm_hr_officer,hrm_custom.group_hrm_manager,hrm_custom.group_hrm_admin">
                         <field name="note_internal" widget="html"/>
                     </page>
                 </xpath>
@@ -98,9 +98,6 @@
             <field name="model">hr.employee</field>
             <field name="inherit_id" ref="hr.hr_kanban_view_employees"/>
             <field name="arch" type="xml">
-                <xpath expr="//field[@name='company_id']" position="after">
-                    <filter name="group_department" string="Nhóm theo ban" context="{'group_by':'department_id'}"/>
-                </xpath>
                 <xpath expr="//field[@name='hr_icon_display']" position="after">
                     <field name="profile_state" string="Trạng thái badge"/>
                 </xpath>

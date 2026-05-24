@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 class HrBenefitEnrollment(models.Model):
     _name = 'hr.benefit.enrollment'
@@ -31,14 +32,48 @@ class HrBenefitEnrollment(models.Model):
             enroll.monthly_employee_cost = coverage * emp_percent
             enroll.monthly_company_cost = coverage * comp_percent
 
+    @api.constrains('employee_id', 'plan_id', 'state')
+    def _check_unique_active_plan(self):
+        for enroll in self:
+            if enroll.state not in ('active', 'suspended'):
+                continue
+            duplicate = self.search_count([
+                ('id', '!=', enroll.id),
+                ('employee_id', '=', enroll.employee_id.id),
+                ('plan_id', '=', enroll.plan_id.id),
+                ('state', 'in', ['active', 'suspended']),
+            ])
+            if duplicate:
+                raise ValidationError("Nhân viên đã có đăng ký đang hoạt động/tạm ngưng cho gói phúc lợi này.")
+
+    @api.constrains('enrollment_date', 'plan_id')
+    def _check_enrollment_date_in_plan_period(self):
+        for enroll in self:
+            if enroll.plan_id.effective_date and enroll.enrollment_date < enroll.plan_id.effective_date:
+                raise ValidationError("Ngày đăng ký không được trước ngày hiệu lực của gói phúc lợi.")
+            if enroll.plan_id.expiry_date and enroll.enrollment_date > enroll.plan_id.expiry_date:
+                raise ValidationError("Ngày đăng ký không được sau ngày hết hiệu lực của gói phúc lợi.")
+
     def action_activate(self):
-        self.state = 'active'
+        for rec in self:
+            if rec.state != 'draft':
+                raise ValidationError("Chỉ đăng ký ở trạng thái nháp mới được kích hoạt.")
+            rec.state = 'active'
 
     def action_suspend(self):
-        self.state = 'suspended'
+        for rec in self:
+            if rec.state != 'active':
+                raise ValidationError("Chỉ đăng ký đang hoạt động mới được tạm ngưng.")
+            rec.state = 'suspended'
 
     def action_terminate(self):
-        self.state = 'terminated'
+        for rec in self:
+            if rec.state not in ('active', 'suspended'):
+                raise ValidationError("Chỉ đăng ký đang hoạt động hoặc tạm ngưng mới được chấm dứt.")
+            rec.state = 'terminated'
 
     def action_draft(self):
-        self.state = 'draft'
+        for rec in self:
+            if rec.state not in ('suspended', 'terminated'):
+                raise ValidationError("Chỉ đăng ký tạm ngưng hoặc đã chấm dứt mới được đưa về nháp.")
+            rec.state = 'draft'

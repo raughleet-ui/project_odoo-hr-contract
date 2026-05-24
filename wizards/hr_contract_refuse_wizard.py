@@ -22,8 +22,9 @@ class RejectContractWizard(models.TransientModel):
         contract.write({'reject_reason': self.reason})
 
         # 2. Gửi email thông báo
-        template = self.env.ref('contract_management.contract_reject_email_template')
-        template.send_mail(contract.id, force_send=False)
+        template = self.env.ref('hrm_custom.contract_reject_email_template', raise_if_not_found=False)
+        if template:
+            template.send_mail(contract.id, force_send=False)
 
         # 3. Thêm ghi chú vào chatter
         contract.message_post(body="Từ chối với lý do: %s" % self.reason)

@@ -11,6 +11,9 @@ access_contract_legal,contract_legal,hr_contract.model_hr_contract,hrm_custom.gr
 
 
 access_contract_allowance_officer,contract_allowance_officer,hrm_custom.model_hr_contract_allowance,hrm_custom.group_hrm_hr_officer,1,1,1,1
+access_allowance_type_officer,allowance_type_officer,hrm_custom.model_hr_allowance_type,hrm_custom.group_hrm_hr_officer,1,1,1,1
+access_allowance_type_admin,allowance_type_admin,hrm_custom.model_hr_allowance_type,base.group_system,1,1,1,1
+access_reject_contract_wizard_user,reject_contract_wizard_user,hrm_custom.model_reject_contract_wizard,hrm_custom.group_hrm_hr_officer,1,1,1,1
 
 
 access_overtime_user,overtime_user,hrm_custom.model_hr_overtime_request,hrm_custom.group_hrm_user,1,1,1,0
@@ -37,6 +40,7 @@ access_training_plan_line_manager,training_plan_line_manager,hrm_custom.model_hr
 access_training_plan_line_officer,training_plan_line_officer,hrm_custom.model_hr_training_plan_line,hrm_custom.group_hrm_hr_officer,1,1,1,1
 
 
+access_benefit_plan_user,benefit_plan_user,hrm_custom.model_hr_benefit_plan,hrm_custom.group_hrm_user,1,0,0,0
 access_benefit_plan_manager,benefit_plan_manager,hrm_custom.model_hr_benefit_plan,hrm_custom.group_hrm_manager,1,1,1,0
 access_benefit_plan_officer,benefit_plan_officer,hrm_custom.model_hr_benefit_plan,hrm_custom.group_hrm_hr_officer,1,1,1,0
 
@@ -63,7 +67,9 @@ access_benefit_dependent_admin,benefit_dependent_admin,hrm_custom.model_hr_benef
 access_training_plan_admin,training_plan_admin,hrm_custom.model_hr_training_plan,base.group_system,1,1,1,1
 access_training_plan_line_admin,training_plan_line_admin,hrm_custom.model_hr_training_plan_line,base.group_system,1,1,1,1
 access_employee_certificate_admin,employee_certificate_admin,hrm_custom.model_hr_employee_certificate,base.group_system,1,1,1,1
+access_employee_certificate_officer,employee_certificate_officer,hrm_custom.model_hr_employee_certificate,hrm_custom.group_hrm_hr_officer,1,1,1,1
 access_department_history_admin,department_history_admin,hrm_custom.model_hr_department_history,base.group_system,1,1,1,1
+access_department_history_officer,department_history_officer,hrm_custom.model_hr_department_history,hrm_custom.group_hrm_hr_officer,1,1,1,1
 
 
 

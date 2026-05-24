@@ -1,7 +1,6 @@
 from datetime import timedelta
-from zeep.exceptions import ValidationError
-
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 class HrEmployeeExtend(models.Model):
     _inherit = "hr.employee"
@@ -10,7 +9,9 @@ class HrEmployeeExtend(models.Model):
     employee_code = fields.Char(
         string="Mã nhân viên",
         required=True,
-        default= lambda self: self.generate_employee_code(),
+        copy=False,
+        readonly=True,
+        default='New',
     )
 
     profile_state = fields.Selection([
@@ -22,13 +23,6 @@ class HrEmployeeExtend(models.Model):
 
     hire_date = fields.Date(string="Ngày vào làm")
     probation_end_date = fields.Date(string="Ngày hết thử việc")
-    skill_ids = fields.Many2many(
-        'hr.skill',
-        relation='hr_employee_skill_rel',
-        column1='employee_id',
-        column2='skill_id',
-        string="Kỹ năng"
-    )
     certificate_ids = fields.One2many('hr.employee.certificate', 'employee_id', string="những ID có bằng cấp")
     emergency_contact_ids = fields.One2many('hr.emergency.contact', 'employee_id', string="danh bạ liên lạc khẩn cấp")
 
@@ -40,7 +34,7 @@ class HrEmployeeExtend(models.Model):
         'employee_id',
         string="Tài khoản ngân hàng"
     )
-    note_internal = fields.Html(string="Ghi chú nội bộ", groups="hrm_custom.group_hrm_hr_officer,hrm_custom.group_hrm_manager,hrm_custom.admin")
+    note_internal = fields.Html(string="Ghi chú nội bộ", groups="hrm_custom.group_hrm_hr_officer,hrm_custom.group_hrm_manager,hrm_custom.group_hrm_admin")
 
     _sql_constraints = [
         ('employee_code_uniq', 'unique(employee_code)', 'Mã nhân viên phải là duy nhất!')
@@ -49,41 +43,14 @@ class HrEmployeeExtend(models.Model):
     # Dùng @api.model để tự sinh employee_code theo format EMP-YYYY-XXXX
     @api.model
     def generate_employee_code(self):
-        year = fields.Date.today().year
-        prefix = f"EMP-{year}-"
+        return self.env['ir.sequence'].next_by_code('hrm_custom.employee.code')
 
-        self.env.cr.execute("SELECT employee_code FROM hr_employee WHERE employee_code LIKE %s FOR UPDATE",
-                            (prefix + '%',))
-        rows = self.env.cr.fetchall()
-
-        # Tìm tất cả các mã bắt đầu bằng prefix (dùng like vì =like dễ sai)
-        employees = self.search([('employee_code', 'like', prefix + '%')])
-        max_num = 0
-        for emp in employees:
-            suffix = emp.employee_code.split('-')[-1]
-            if suffix.isdigit():
-                max_num = max(max_num, int(suffix))
-
-        new_num = max_num + 1
-        new_code = f"{prefix}{new_num:04d}"
-        # Kiểm tra nếu vẫn tồn tại (do đã được tạo trong cùng transaction mà chưa commit)
-        while self.search([('employee_code', '=', new_code)]):
-            new_num += 1
-            new_code = f"{prefix}{new_num:04d}"
-        return new_code
-
-    @api.model
-    def create(self, vals):
-        # Tự động gán mã nếu chưa có
-        if not vals.get('employee_code'):
-            vals['employee_code'] = self.generate_employee_code()
-        # Thử tạo, nếu bị trùng (do 2 người cùng lúc) thì tạo lại mã
-        try:
-            return super().create(vals)
-        except Exception:
-            # Trùng mã, thử tạo lại một lần nữa
-            vals['employee_code'] = self.generate_employee_code()
-            return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if not vals.get('employee_code') or vals.get('employee_code') == 'New':
+                vals['employee_code'] = self.generate_employee_code()
+        return super().create(vals_list)
 
 
     def action_confirm(self):
@@ -97,6 +64,10 @@ class HrEmployeeExtend(models.Model):
 
     def action_resign(self):
         self.profile_state = 'resigned'
+        self.env['hr.benefit.enrollment'].search([
+            ('employee_id', 'in', self.ids),
+            ('state', 'in', ['active', 'suspended']),
+        ]).action_terminate()
 
     @api.constrains('probation_end_date','hire_date')
     def _check_probation_end_date(self):

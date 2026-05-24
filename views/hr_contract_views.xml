@@ -15,7 +15,7 @@
                     <button name="%(hrm_custom.action_reject_contract_wizard)d" string="Kết thúc hợp đồng" type="action" confirm="Bạn có chắc muốn kết thúc hợp đồng" class="btn-danger"  invisible="state not in ['submitted','hr_approved']"/>
                 </xpath>
                 <xpath expr="//field[@name='state']" position="attributes">
-                    <attributes name="statusbar_visible">draft,submitted,hr_approved,legal_approved,signed,expired,terminated</attributes>
+                    <attribute name="statusbar_visible">draft,submitted,hr_approved,legal_approved,signed,expired,terminated</attribute>
                 </xpath>
                 <xpath expr="//group[@name='top_info_left']" position="inside">
                     <field name="contract_type_id"/>
@@ -26,7 +26,9 @@
                             <field name="allowance_ids">
                                 <tree editable="bottom">
                                     <field name="contract_id" string="Hợp đồng"/>
+                                    <field name="allowance_type_id" string="Loại phụ cấp"/>
                                     <field name="amount" string="Số tiền" sum="Tổng" widget="monetary"/>
+                                    <field name="is_taxable" string="Tính thuế?"/>
                                     <field name="note" string="Ghi chú"/>
                                 </tree>
                             </field>

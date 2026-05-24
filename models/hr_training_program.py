@@ -7,6 +7,7 @@ class HrTrainingProgram(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
     name = fields.Char(string='Tên chương trình', required=True, tracking=True)
+    image_128 = fields.Image(string='Ảnh chương trình', max_width=128, max_height=128)
     code = fields.Char(string='Mã chương trình', tracking=True, default=lambda self: self.env['ir.sequence'].next_by_code('hr.training.program'))
     category = fields.Selection([
         ('onboarding', 'Onboarding'),
