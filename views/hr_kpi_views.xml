@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_kpi_tree" model="ir.ui.view">
+        <field name="name">hr.kpi.tree</field>
+        <field name="model">hr.kpi</field>
+        <field name="arch" type="xml">
+            <tree string="Danh mục KPI">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="measurement_unit"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hr_kpi_form" model="ir.ui.view">
+        <field name="name">hr.kpi.form</field>
+        <field name="model">hr.kpi</field>
+        <field name="arch" type="xml">
+            <form string="KPI">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                        <div><field name="code" placeholder="Mã KPI"/></div>
+                    </div>
+                    <group>
+                        <field name="category"/>
+                        <field name="measurement_unit"/>
+                    </group>
+                    <group string="Mô tả">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hr_kpi_search" model="ir.ui.view">
+        <field name="name">hr.kpi.search</field>
+        <field name="model">hr.kpi</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="group_category" string="Nhóm KPI" domain="[]" context="{'group_by':'category'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hr_kpi" model="ir.actions.act_window">
+        <field name="name">Danh mục KPI</field>
+        <field name="res_model">hr.kpi</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_hr_kpi_search"/>
+    </record>
+
+    <menuitem id="menu_hr_kpi" name="Danh mục KPI" parent="menu_hr_appraisal_root" action="action_hr_kpi" sequence="30"/>
+</odoo>

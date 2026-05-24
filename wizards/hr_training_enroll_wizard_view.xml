@@ -1,0 +1,30 @@
+<odoo>
+    <data>
+        <record id="view_hr_training_enroll_wizard_form" model="ir.ui.view">
+            <field name="name">hr.training.enroll.wizard.form</field>
+            <field name="model">hr.training.enroll.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Đăng ký đào tạo hàng loạt">
+                    <group>
+                        <field name="program_id"/>
+                        <field name="employee_ids" widget="many2many_tags"/>
+                        <field name="plan_id"/>
+                        <field name="scheduled_date"/>
+                        <field name="confirm_enrollment"/>
+                    </group>
+                    <footer>
+                        <button name="action_create_enrollments" type="object" string="Tạo đăng ký" class="btn-primary"/>
+                        <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_hr_training_enroll_wizard" model="ir.actions.act_window">
+            <field name="name">Đăng ký đào tạo hàng loạt</field>
+            <field name="res_model">hr.training.enroll.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

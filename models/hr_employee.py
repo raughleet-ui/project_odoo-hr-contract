@@ -40,7 +40,6 @@ class HrEmployeeExtend(models.Model):
         ('employee_code_uniq', 'unique(employee_code)', 'Mã nhân viên phải là duy nhất!')
     ]
 
-    # Dùng @api.model để tự sinh employee_code theo format EMP-YYYY-XXXX
     @api.model
     def generate_employee_code(self):
         return self.env['ir.sequence'].next_by_code('hrm_custom.employee.code')
@@ -48,8 +47,7 @@ class HrEmployeeExtend(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-            if not vals.get('employee_code') or vals.get('employee_code') == 'New':
-                vals['employee_code'] = self.generate_employee_code()
+            vals['employee_code'] = self.generate_employee_code()
         return super().create(vals_list)
 
 

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="hr_kpi_productivity" model="hr.kpi">
+            <field name="name">Năng suất công việc</field>
+            <field name="code">KPI-PROD</field>
+            <field name="category">productivity</field>
+            <field name="measurement_unit">%</field>
+            <field name="description">Đánh giá mức độ hoàn thành khối lượng công việc được giao.</field>
+        </record>
+
+        <record id="hr_kpi_quality" model="hr.kpi">
+            <field name="name">Chất lượng công việc</field>
+            <field name="code">KPI-QUAL</field>
+            <field name="category">quality</field>
+            <field name="measurement_unit">Điểm</field>
+            <field name="description">Đánh giá chất lượng đầu ra, số lỗi và mức độ đáp ứng tiêu chuẩn.</field>
+        </record>
+
+        <record id="hr_kpi_behavior" model="hr.kpi">
+            <field name="name">Thái độ và phối hợp</field>
+            <field name="code">KPI-BEH</field>
+            <field name="category">behavior</field>
+            <field name="measurement_unit">Điểm</field>
+            <field name="description">Đánh giá tinh thần trách nhiệm, phối hợp nhóm và tuân thủ quy định.</field>
+        </record>
+
+        <record id="hr_kpi_learning" model="hr.kpi">
+            <field name="name">Học tập và phát triển</field>
+            <field name="code">KPI-LEARN</field>
+            <field name="category">learning</field>
+            <field name="measurement_unit">Điểm</field>
+            <field name="description">Đánh giá mức độ cải thiện kỹ năng và tham gia đào tạo.</field>
+        </record>
+    </data>
+</odoo>

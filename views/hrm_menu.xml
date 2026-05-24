@@ -8,6 +8,8 @@
 
         <menuitem id="menu_hr_training_root" name="Quản lý đào tạo nhân sự" parent="hrm_custom_menu_root" sequence="10" />
 
+        <menuitem id="menu_hr_appraisal_root" name="Đánh giá hiệu suất" parent="hrm_custom_menu_root" sequence="50"/>
+
         <menuitem id="menu_hr_benefit_root" name="Phúc lợi &amp; Bảo hiểm" parent="hrm_custom_menu_root" sequence="60"/>
 
     </data>

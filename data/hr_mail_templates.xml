@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-    <data noupdate="1">
+    <data noupdate="0">
         <record id="hr_contract_expiry_reminder_template" model="mail.template">
             <!-- 1. Thông tin chung -->
             <field name="name">Nhắc nhở gia hạn hợp đồng</field>
@@ -10,7 +10,7 @@
             <!-- 2. Người gửi và người nhận -->
             <field name="email_from">{{ user.email_formatted }}</field>
             <field name="email_to">{{ object.employee_id.work_email }}</field>
-            <field name="partner_to">{{ object.employee_id.address_home_id.id }}</field>
+            <field name="partner_to">{{ object.employee_id.user_id.partner_id.id or object.employee_id.work_contact_id.id }}</field>
 
             <!-- 3. Tiêu đề email -->
             <field name="subject">Hợp đồng sắp hết hạn - {{ object.employee_id.name }}</field>
@@ -60,6 +60,80 @@
                     <p>Trân trọng.</p>
                 </div>
             </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="hr_training_enrollment_confirmed_template" model="mail.template">
+            <field name="name">Thông báo xác nhận đăng ký đào tạo</field>
+            <field name="model_id" ref="hrm_custom.model_hr_training_enrollment"/>
+            <field name="description">Gửi email khi đăng ký đào tạo được xác nhận</field>
+            <field name="email_from">{{ user.email_formatted }}</field>
+            <field name="email_to">{{ object.employee_id.work_email or object.employee_id.user_id.partner_id.email }}</field>
+            <field name="partner_to">{{ object.employee_id.user_id.partner_id.id or object.employee_id.work_contact_id.id }}</field>
+            <field name="subject">Đăng ký đào tạo đã được xác nhận - {{ object.program_id.name }}</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>Xin chào <strong t-out="object.employee_id.name or ''">Nhân viên</strong>,</p>
+                    <p>Đăng ký tham gia chương trình <strong t-out="object.program_id.name or ''">Chương trình đào tạo</strong> của bạn đã được xác nhận.</p>
+                    <p>
+                        Ngày dự kiến:
+                        <strong t-out="object.scheduled_date or ''">...</strong>
+                    </p>
+                    <p>Trân trọng,<br/><t t-out="user.signature or ''">Phòng Nhân sự</t></p>
+                </div>
+            </field>
+            <field name="lang">{{ object.employee_id.user_id.partner_id.lang or 'vi_VN' }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="hr_overtime_approved_template" model="mail.template">
+            <field name="name">Thông báo duyệt tăng ca</field>
+            <field name="model_id" ref="hrm_custom.model_hr_overtime_request"/>
+            <field name="description">Gửi email khi yêu cầu tăng ca được duyệt</field>
+            <field name="email_from">{{ user.email_formatted }}</field>
+            <field name="email_to">{{ object.employee_id.work_email or object.employee_id.user_id.partner_id.email }}</field>
+            <field name="partner_to">{{ object.employee_id.user_id.partner_id.id or object.employee_id.work_contact_id.id }}</field>
+            <field name="subject">Yêu cầu tăng ca đã được duyệt - {{ object.date }}</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>Xin chào <strong t-out="object.employee_id.name or ''">Nhân viên</strong>,</p>
+                    <p>Yêu cầu tăng ca ngày <strong t-out="object.date or ''">...</strong> của bạn đã được duyệt.</p>
+                    <p>
+                        Số giờ dự kiến:
+                        <strong t-out="object.hours_requested or 0">0</strong>
+                    </p>
+                    <p t-if="object.approver_id">
+                        Người duyệt:
+                        <strong t-out="object.approver_id.name">...</strong>
+                    </p>
+                    <p>Trân trọng,<br/><t t-out="user.signature or ''">Phòng Nhân sự</t></p>
+                </div>
+            </field>
+            <field name="lang">{{ object.employee_id.user_id.partner_id.lang or 'vi_VN' }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="hr_appraisal_self_reminder_template" model="mail.template">
+            <field name="name">Nhắc tự đánh giá KPI</field>
+            <field name="model_id" ref="hrm_custom.model_hr_appraisal"/>
+            <field name="description">Gửi email nhắc nhân viên chưa hoàn thành tự đánh giá KPI</field>
+            <field name="email_from">{{ user.email_formatted }}</field>
+            <field name="email_to">{{ object.employee_id.work_email or object.employee_id.user_id.partner_id.email }}</field>
+            <field name="partner_to">{{ object.employee_id.user_id.partner_id.id or object.employee_id.work_contact_id.id }}</field>
+            <field name="subject">Nhắc tự đánh giá KPI - {{ object.cycle_id.name }}</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>Xin chào <strong t-out="object.employee_id.name or ''">Nhân viên</strong>,</p>
+                    <p>Bạn đang có phiếu đánh giá KPI trong chu kỳ <strong t-out="object.cycle_id.name or ''">...</strong> cần hoàn thành bước tự đánh giá.</p>
+                    <p>
+                        Hạn chu kỳ:
+                        <strong t-out="object.cycle_id.date_end or ''">...</strong>
+                    </p>
+                    <p>Vui lòng đăng nhập hệ thống để cập nhật điểm tự chấm và nhận xét.</p>
+                    <p>Trân trọng,<br/><t t-out="user.signature or ''">Phòng Nhân sự</t></p>
+                </div>
+            </field>
+            <field name="lang">{{ object.employee_id.user_id.partner_id.lang or 'vi_VN' }}</field>
             <field name="auto_delete" eval="True"/>
         </record>
 
