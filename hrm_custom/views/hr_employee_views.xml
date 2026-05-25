@@ -1,0 +1,144 @@
+<odoo>
+    <data>
+        <record id="employees_view_form" model="ir.ui.view">
+            <field name="name">hr.employees.inherit.form</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <!-- Cấu trúc xpath vì nhiều thuộc tính lồng và phức tạp nên cần vị trí chính xác -->
+                <xpath expr="//header" position="inside">
+                    <field name="profile_state" widget="statusbar" statusbar_visible="draft,active,suspended,resigned" readonly="1"/>
+
+                    <button name="action_confirm" type="object" string="Xác nhận" class="btn-primary" invisible="profile_state != 'draft'"/>
+                    <button name="action_suspend" type="object" string="Đình chỉ" class="btn-warning" invisible="profile_state != 'active'"/>
+                    <button name="action_restore" type="object" string="Phục hồi" class="btn-success" invisible="profile_state != 'suspended'"/>
+                    <button name="action_resign" type="object" string="Nghỉ việc" class="btn-danger" invisible="profile_state == 'resigned'"/>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Thông tin cơ bản" name="basic_info_page">
+                        <group>
+                            <field name="image_128" widget="image" string="ảnh avatar"/>
+                            <field name="employee_code" string="mã NV"/>
+                            <field name="name" string="Họ tên"/>
+                            <field name="birthday" string="Ngày sinh"/>
+                            <field name="gender" string="Giới tính"/>
+                            <field name="identification_id" string="CCCD"/>
+                        </group>
+                    </page>
+                    <page string="Kỹ năng &amp; Bằng cấp" name="skills_certs_page">
+                        <group>
+                            <field name="skill_ids" string="Kỹ năng"/>
+                            <field name="certificate_ids" string="Bằng cấp"/>
+                        </group>
+                    </page>
+                    <page string="Bảo hiểm &amp; Thuế" name="insurance_tax_page">
+                        <group>
+                            <field name="social_insurance_no" string="Số BHXH"/>
+                            <field name="health_insurance_no" string="Số BHYT"/>
+                            <field name="tax_code" string="Mã thuế"/>
+                        </group>
+                    </page>
+                    <page string="Lịch sử phòng ban" name="dept_history_page">
+                        <field name="department_history_ids">
+                            <tree editable="bottom">
+                                <field name="employee_id"/>
+                                <field name="department_id"/>
+                                <field name="job_id"/>
+                                <field name="date_from"/>
+                                <field name="date_to"/>
+                                <field name="reason"/>
+                                <field name="approved_by"/>
+                            </tree>
+                        </field>
+                    </page>
+                    <page string="Ghi chú nội bộ" name="internal_note_page" groups="hrm_custom.group_hrm_hr_officer,hrm_custom.group_hrm_manager,hrm_custom.group_hrm_admin">
+                        <field name="note_internal" widget="html"/>
+                    </page>
+                </xpath>
+<!--                &lt;!&ndash; chèn vào trong page name public chọn sau group string = location để tránh lỗi nếu dùng position inside    &ndash;&gt;-->
+                <xpath expr="//page[@name='public']//field[@name='tz']" position="after">
+                    <group string="Thông tin công việc" name="job_info_page">
+                        <field name="department_id" string="phòng ban"/>
+                        <field name="job_id" string="chức vụ"/>
+                        <field name="parent_id" string="người quản lý"/>
+                        <field name="hire_date" string="ngày vào làm"/>
+                        <field name="probation_end_date" string="thử việc"/>
+                    </group>
+                </xpath>
+                <!-- chèn vào trong phần thông tin cá nhân trong hr.employee personal_information    -->
+                <xpath expr="//page[@name='personal_information']//group[@name='emergency']" position="after">
+                    <group string="Thông tin cá nhân" name="personal_info_page">
+                        <field name="emergency_contact_ids" string="Liên hệ khẩn cấp"/>
+                        <field name="bank_account_ids" string="Tài khoản ngân hàng"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="employees_view_list" model="ir.ui.view">
+            <field name="name">hr.employees.inherit.list</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_tree"/>
+            <field name="arch" type="xml">
+                <!-- Cấu trúc Selector trực tiếp vì cấu trúc tree/list view dễ dàng mỗi field có thuộc tính name duy nhất mình chèn sau thuộc tính name="name" -->
+                <field name="name" position="after">
+                    <field name="employee_code" string="Mã nhân viên"/>
+                    <field name="profile_state" string="Trạng thái nhân sự"/>
+                    <field name="hire_date" string="Ngày vào làm"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="employees_view_kanban_inherit" model="ir.ui.view">
+            <field name="name">hr.employees.inherit.kanban</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.hr_kanban_view_employees"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='hr_icon_display']" position="after">
+                    <field name="profile_state" string="Trạng thái badge"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_employee_search_inherit" model="ir.ui.view">
+            <field name="name">hr.employee.inherit.search</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_filter"/>
+            <field name="arch" type="xml">
+<!--                chèn lọc profile state sau filter name=inactive-->
+                <xpath expr="//filter[@name='inactive']" position="after">
+                    <separator/>
+                    <filter name="filter_state_draft" string="Lọc theo trạng thái Nháp" domain="[('profile_state','=','draft')]"/>
+                    <filter name="filter_state_active" string="Lọc theo trạng thái trong việc" domain="[('profile_state','=','active')]"/>
+                    <filter name="filter_state_suspended" string="Lọc theo Dừng hoạt động" domain="[('profile_state','=','suspended')]"/>
+                    <filter name="filter_state_resigned" string="Lọc theo Nghỉ" domain="[('profile_state','=','resigned')]"/>
+                </xpath>
+<!--                chèn lọc filter_department ngay sau lọc cho profile state hoàn thành-->
+                <xpath expr="//filter[@name='filter_state_resigned']" position="after">
+                    <filter name="filter_department" string="Lọc phòng ban" domain="[('department_id','=?','department_id')]" context="{'department_id':'department_id'}"/>
+                </xpath>
+<!--                 nhóm group_department đã có trong hr_employee_views nên chỉ cần làm nhóm theo công việc   -->
+                <xpath expr="//filter[@name='group_department']" position="after">
+                    <separator/>
+                    <filter name="group_job" string="Nhóm theo công việc" context="{'group_by':'job_id'}"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="employees_action" model="ir.actions.act_window">
+            <field name="name">Quản lý hồ sơ nhân sự</field>
+            <field name="res_model">hr.employee</field>
+            <field name="view_mode">tree,form,kanban</field>
+            <field name="search_view_id" ref="view_employee_search_inherit"/>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first record
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="employee_management" name="Nhân Viên" parent="hrm_custom_menu_root"
+                  action="employees_action" sequence="37"/>
+    </data>
+</odoo>

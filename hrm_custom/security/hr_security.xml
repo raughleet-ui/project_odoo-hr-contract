@@ -1,0 +1,271 @@
+<odoo>
+    <data>
+        <record id="group_hrm_user" model="res.groups">
+            <field name="name">HRM User</field>
+            <field name="category_id" ref="base.module_category_human_resources"/>
+        </record>
+
+        <record id="group_hrm_manager" model="res.groups">
+            <field name="name">HRM Manager</field>
+            <field name="category_id" ref="base.module_category_human_resources"/>
+            <field name="implied_ids" eval="[(4, ref('group_hrm_user'))]"/>
+        </record>
+
+        <record id="group_hrm_hr_officer" model="res.groups">
+            <field name="name">HRM HR Officer</field>
+            <field name="category_id" ref="base.module_category_human_resources"/>
+            <field name="implied_ids" eval="[(4, ref('group_hrm_manager'))]"/>
+        </record>
+
+        <record id="group_hrm_hr_manager" model="res.groups">
+            <field name="name">HRM HR Manager</field>
+            <field name="category_id" ref="base.module_category_human_resources"/>
+            <field name="implied_ids" eval="[(4, ref('group_hrm_hr_officer'))]"/>
+        </record>
+
+        <record id="group_hrm_legal" model="res.groups">
+            <field name="name">HRM Legal</field>
+            <field name="category_id" ref="base.module_category_human_resources"/>
+        </record>
+
+        <record id="group_hrm_admin" model="res.groups">
+            <field name="name">HRM Admin</field>
+            <field name="category_id" ref="base.module_category_human_resources"/>
+            <field name="implied_ids" eval="[(4, ref('group_hrm_hr_manager'))]"/>
+        </record>
+
+
+        <!-- Nhân viên chỉ xem hồ sơ của mình, không sửa/xóa -->
+        <record id="hr_employee_rule_user" model="ir.rule">
+            <field name="name">HR Employee: User sees own record</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_user'))]"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Quản lý xem team của mình và có thể sửa/xóa -->
+        <record id="hr_employee_rule_manager" model="ir.rule">
+            <field name="name">HR Employee: Manager sees team</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_manager'))]"/>
+            <field name="domain_force">
+                ['|', ('parent_id.user_id', '=', user.id), ('user_id', '=', user.id)]
+            </field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_employee_rule_hr_officer" model="ir.rule">
+            <field name="name">HR Employee: HR Officer sees all records</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_hr_officer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="hr_benefit_enrollment_rule_user" model="ir.rule">
+            <field name="name">HR Benefit Enrollment: User sees own records</field>
+            <field name="model_id" ref="hrm_custom.model_hr_benefit_enrollment"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_user'))]"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_benefit_enrollment_rule_manager" model="ir.rule">
+            <field name="name">HR Benefit Enrollment: Manager sees team</field>
+            <field name="model_id" ref="hrm_custom.model_hr_benefit_enrollment"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_manager'))]"/>
+            <field name="domain_force">['|', ('employee_id.parent_id.user_id', '=', user.id), ('employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_benefit_enrollment_rule_hr_officer" model="ir.rule">
+            <field name="name">HR Benefit Enrollment: HR Officer sees all</field>
+            <field name="model_id" ref="hrm_custom.model_hr_benefit_enrollment"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_hr_officer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <record id="hr_benefit_dependent_rule_user" model="ir.rule">
+            <field name="name">HR Benefit Dependent: User sees own records</field>
+            <field name="model_id" ref="hrm_custom.model_hr_benefit_dependent"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_user'))]"/>
+            <field name="domain_force">[('enrollment_id.employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_benefit_dependent_rule_manager" model="ir.rule">
+            <field name="name">HR Benefit Dependent: Manager sees team</field>
+            <field name="model_id" ref="hrm_custom.model_hr_benefit_dependent"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_manager'))]"/>
+            <field name="domain_force">['|', ('enrollment_id.employee_id.parent_id.user_id', '=', user.id), ('enrollment_id.employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_benefit_dependent_rule_hr_officer" model="ir.rule">
+            <field name="name">HR Benefit Dependent: HR Officer sees all</field>
+            <field name="model_id" ref="hrm_custom.model_hr_benefit_dependent"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_hr_officer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <record id="hr_training_enrollment_rule_user" model="ir.rule">
+            <field name="name">HR Training Enrollment: User sees own records</field>
+            <field name="model_id" ref="hrm_custom.model_hr_training_enrollment"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_user'))]"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_training_enrollment_rule_manager" model="ir.rule">
+            <field name="name">HR Training Enrollment: Manager sees team</field>
+            <field name="model_id" ref="hrm_custom.model_hr_training_enrollment"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_manager'))]"/>
+            <field name="domain_force">['|', ('employee_id.parent_id.user_id', '=', user.id), ('employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_training_enrollment_rule_hr_officer" model="ir.rule">
+            <field name="name">HR Training Enrollment: HR Officer sees all</field>
+            <field name="model_id" ref="hrm_custom.model_hr_training_enrollment"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_hr_officer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <record id="hr_appraisal_rule_user" model="ir.rule">
+            <field name="name">HR Appraisal: User sees own records</field>
+            <field name="model_id" ref="hrm_custom.model_hr_appraisal"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_user'))]"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_appraisal_rule_manager" model="ir.rule">
+            <field name="name">HR Appraisal: Manager sees team</field>
+            <field name="model_id" ref="hrm_custom.model_hr_appraisal"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_manager'))]"/>
+            <field name="domain_force">['|', '|', ('appraiser_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id), ('employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_appraisal_rule_hr_officer" model="ir.rule">
+            <field name="name">HR Appraisal: HR Officer sees all</field>
+            <field name="model_id" ref="hrm_custom.model_hr_appraisal"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_hr_officer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <record id="hr_appraisal_line_rule_user" model="ir.rule">
+            <field name="name">HR Appraisal Line: User sees own records</field>
+            <field name="model_id" ref="hrm_custom.model_hr_appraisal_line"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_user'))]"/>
+            <field name="domain_force">[('appraisal_id.employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_appraisal_line_rule_manager" model="ir.rule">
+            <field name="name">HR Appraisal Line: Manager sees team</field>
+            <field name="model_id" ref="hrm_custom.model_hr_appraisal_line"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_manager'))]"/>
+            <field name="domain_force">['|', '|', ('appraisal_id.appraiser_id', '=', user.id), ('appraisal_id.employee_id.parent_id.user_id', '=', user.id), ('appraisal_id.employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_appraisal_line_rule_hr_officer" model="ir.rule">
+            <field name="name">HR Appraisal Line: HR Officer sees all</field>
+            <field name="model_id" ref="hrm_custom.model_hr_appraisal_line"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_hr_officer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <record id="hr_overtime_rule_user" model="ir.rule">
+            <field name="name">HR Overtime: User sees own records</field>
+            <field name="model_id" ref="hrm_custom.model_hr_overtime_request"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_user'))]"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_overtime_rule_manager" model="ir.rule">
+            <field name="name">HR Overtime: Manager sees team</field>
+            <field name="model_id" ref="hrm_custom.model_hr_overtime_request"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_manager'))]"/>
+            <field name="domain_force">['|', ('employee_id.parent_id.user_id', '=', user.id), ('employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="hr_overtime_rule_hr_officer" model="ir.rule">
+            <field name="name">HR Overtime: HR Officer sees all</field>
+            <field name="model_id" ref="hrm_custom.model_hr_overtime_request"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_hr_officer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <record id="hr_leave_balance_report_rule_user" model="ir.rule">
+            <field name="name">HR Leave Balance: User sees own records</field>
+            <field name="model_id" ref="hrm_custom.model_hr_leave_balance_report"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_user'))]"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+        </record>
+
+        <record id="hr_leave_balance_report_rule_manager" model="ir.rule">
+            <field name="name">HR Leave Balance: Manager sees team</field>
+            <field name="model_id" ref="hrm_custom.model_hr_leave_balance_report"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_manager'))]"/>
+            <field name="domain_force">['|', ('employee_id.parent_id.user_id', '=', user.id), ('employee_id.user_id', '=', user.id)]</field>
+        </record>
+
+        <record id="hr_leave_balance_report_rule_hr_officer" model="ir.rule">
+            <field name="name">HR Leave Balance: HR Officer sees all</field>
+            <field name="model_id" ref="hrm_custom.model_hr_leave_balance_report"/>
+            <field name="groups" eval="[(4, ref('hrm_custom.group_hrm_hr_officer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+    </data>
+</odoo>

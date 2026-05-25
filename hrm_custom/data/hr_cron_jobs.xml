@@ -1,0 +1,55 @@
+<odoo>
+    <data>
+<!--      cron thay đổi trạng thái khi tự động hết hạn  -->
+        <record id="cron_expire_contract" model="ir.cron">
+            <field name="name">Auto Expired Contracts</field>
+            <field name="model_id" ref="hr_contract.model_hr_contract"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_expire_contracts()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+        </record>
+<!--      cron gửi email nhắc gia hạn  -->
+        <record id="cron_renewal_reminder" model="ir.cron">
+            <field name="name">Auto Renewal Reminder</field>
+            <field name="model_id" ref="hr_contract.model_hr_contract"/>
+            <field name="state">code</field>
+            <field name="code">model.send_contract_expiry_reminder()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="seq_hr_training_program" model="ir.sequence">
+            <field name="name">Mã chương trình đào tạo</field>
+            <field name="code">hr.training.program</field>
+            <field name="prefix">PRG/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_hr_employee_code" model="ir.sequence">
+            <field name="name">Mã nhân viên</field>
+            <field name="code">hrm_custom.employee.code</field>
+            <field name="prefix">EMP-%(year)s-</field>
+            <field name="padding">4</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="cron_appraisal_self_reminder" model="ir.cron">
+            <field name="name">HR Appraisal Self Assessment Reminder</field>
+            <field name="model_id" ref="hrm_custom.model_hr_appraisal"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_send_self_assessment_reminder()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">weeks</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_appraisal_cycle_tree" model="ir.ui.view">
+        <field name="name">hr.appraisal.cycle.tree</field>
+        <field name="model">hr.appraisal.cycle</field>
+        <field name="arch" type="xml">
+            <tree string="Chu kỳ đánh giá" decoration-muted="state == 'closed'">
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="appraisal_count"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hr_appraisal_cycle_form" model="ir.ui.view">
+        <field name="name">hr.appraisal.cycle.form</field>
+        <field name="model">hr.appraisal.cycle</field>
+        <field name="arch" type="xml">
+            <form string="Chu kỳ đánh giá">
+                <header>
+                    <button name="action_start" type="object" string="Mở đánh giá" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="%(hrm_custom.action_hr_appraisal_create_wizard)d" type="action" string="Tạo phiếu hàng loạt" invisible="state == 'closed'"/>
+                    <button name="action_close" type="object" string="Đóng chu kỳ" invisible="state != 'in_progress'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_appraisals" type="object" class="oe_stat_button" icon="fa-check-square-o">
+                            <field name="appraisal_count" widget="statinfo" string="Phiếu đánh giá"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                    </group>
+                    <notebook>
+                        <page string="Phiếu đánh giá">
+                            <field name="appraisal_ids" readonly="1">
+                                <tree>
+                                    <field name="employee_id"/>
+                                    <field name="appraiser_id"/>
+                                    <field name="self_score"/>
+                                    <field name="manager_score"/>
+                                    <field name="final_score"/>
+                                    <field name="final_rating"/>
+                                    <field name="state" widget="badge"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hr_appraisal_cycle_search" model="ir.ui.view">
+        <field name="name">hr.appraisal.cycle.search</field>
+        <field name="model">hr.appraisal.cycle</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="draft" string="Nháp" domain="[('state','=','draft')]"/>
+                <filter name="in_progress" string="Đang đánh giá" domain="[('state','=','in_progress')]"/>
+                <filter name="closed" string="Đã đóng" domain="[('state','=','closed')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hr_appraisal_cycle" model="ir.actions.act_window">
+        <field name="name">Chu kỳ đánh giá</field>
+        <field name="res_model">hr.appraisal.cycle</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_hr_appraisal_cycle_search"/>
+    </record>
+
+    <record id="view_hr_appraisal_tree" model="ir.ui.view">
+        <field name="name">hr.appraisal.tree</field>
+        <field name="model">hr.appraisal</field>
+        <field name="arch" type="xml">
+            <tree string="Phiếu đánh giá" decoration-success="state == 'done'" decoration-warning="state in ['employee_self','manager_review','hr_review']">
+                <field name="cycle_id"/>
+                <field name="employee_id"/>
+                <field name="appraiser_id"/>
+                <field name="self_score"/>
+                <field name="manager_score"/>
+                <field name="final_score"/>
+                <field name="final_rating" widget="badge"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hr_appraisal_form" model="ir.ui.view">
+        <field name="name">hr.appraisal.form</field>
+        <field name="model">hr.appraisal</field>
+        <field name="arch" type="xml">
+            <form string="Phiếu đánh giá">
+                <header>
+                    <button name="action_start_self_assessment" type="object" string="Bắt đầu tự đánh giá" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_submit_self_assessment" type="object" string="Gửi quản lý" class="btn-primary" invisible="state != 'employee_self'"/>
+                    <button name="action_submit_manager_review" type="object" string="Gửi HR" class="btn-primary" invisible="state != 'manager_review'"/>
+                    <button name="action_done" type="object" string="Xác nhận kết quả" class="btn-primary" invisible="state != 'hr_review'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,employee_self,manager_review,hr_review,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="employee_id"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="cycle_id"/>
+                            <field name="employee_id"/>
+                            <field name="appraiser_id"/>
+                        </group>
+                        <group string="Tổng điểm">
+                            <field name="self_score" readonly="1"/>
+                            <field name="manager_score" readonly="1"/>
+                            <field name="final_score" readonly="1"/>
+                            <field name="final_rating" readonly="1" widget="badge"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="KPI">
+                            <field name="kpi_line_ids">
+                                <tree editable="bottom">
+                                    <field name="kpi_id"/>
+                                    <field name="target"/>
+                                    <field name="actual"/>
+                                    <field name="weight" sum="Tổng trọng số"/>
+                                    <field name="self_score"/>
+                                    <field name="manager_score"/>
+                                    <field name="note"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Nhận xét nhân viên">
+                            <field name="employee_comment"/>
+                        </page>
+                        <page string="Nhận xét quản lý">
+                            <field name="manager_comment"/>
+                        </page>
+                        <page string="Nhận xét HR">
+                            <field name="hr_comment"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hr_appraisal_search" model="ir.ui.view">
+        <field name="name">hr.appraisal.search</field>
+        <field name="model">hr.appraisal</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="cycle_id"/>
+                <field name="appraiser_id"/>
+                <filter name="employee_self" string="Chờ NV tự đánh giá" domain="[('state','=','employee_self')]"/>
+                <filter name="manager_review" string="Chờ quản lý" domain="[('state','=','manager_review')]"/>
+                <filter name="hr_review" string="Chờ HR" domain="[('state','=','hr_review')]"/>
+                <filter name="done" string="Hoàn tất" domain="[('state','=','done')]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_cycle" string="Chu kỳ" context="{'group_by':'cycle_id'}"/>
+                    <filter name="group_employee" string="Nhân viên" context="{'group_by':'employee_id'}"/>
+                    <filter name="group_rating" string="Xếp loại" context="{'group_by':'final_rating'}"/>
+                    <filter name="group_state" string="Trạng thái" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_hr_appraisal_pivot" model="ir.ui.view">
+        <field name="name">hr.appraisal.pivot</field>
+        <field name="model">hr.appraisal</field>
+        <field name="arch" type="xml">
+            <pivot string="Điểm KPI">
+                <field name="employee_id" type="row"/>
+                <field name="cycle_id" type="col"/>
+                <field name="final_score" type="measure"/>
+                <field name="manager_score" type="measure"/>
+                <field name="self_score" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_hr_appraisal_graph" model="ir.ui.view">
+        <field name="name">hr.appraisal.graph</field>
+        <field name="model">hr.appraisal</field>
+        <field name="arch" type="xml">
+            <graph string="Phân phối KPI" type="bar">
+                <field name="final_rating"/>
+                <field name="final_score" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_hr_appraisal" model="ir.actions.act_window">
+        <field name="name">Phiếu đánh giá</field>
+        <field name="res_model">hr.appraisal</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_hr_appraisal_search"/>
+    </record>
+
+    <menuitem id="menu_hr_appraisal_cycle" name="Chu kỳ đánh giá" parent="menu_hr_appraisal_root" action="action_hr_appraisal_cycle" sequence="10"/>
+    <menuitem id="menu_hr_appraisal" name="Phiếu đánh giá" parent="menu_hr_appraisal_root" action="action_hr_appraisal" sequence="20"/>
+</odoo>

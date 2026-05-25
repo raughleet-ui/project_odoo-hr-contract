@@ -1,0 +1,107 @@
+<odoo>
+    <data>
+        <record id="contracts_view_form" model="ir.ui.view">
+            <field name="name">hr.contract.inherit.form</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button name="action_submitted" string="Xác nhận" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_hr_approved" string="HR duyệt" type="object" class="btn-warning" invisible="state != 'submitted'"/>
+                    <button name="action_legal_approved" string="Pháp chế duyệt" type="object" class="btn-success" invisible="state != 'hr_approved'"/>
+                    <button name="action_signed" string="Xác nhận ký" type="object" class="btn-danger" invisible="state != 'legal_approved'"/>
+                    <button name="action_terminated" string="Hủy" type="object" class="btn-secondary" invisible="state != 'expired'"/>
+
+                    <button name="%(hrm_custom.action_reject_contract_wizard)d" string="Kết thúc hợp đồng" type="action" confirm="Bạn có chắc muốn kết thúc hợp đồng" class="btn-danger"  invisible="state not in ['submitted','hr_approved']"/>
+                </xpath>
+                <xpath expr="//field[@name='state']" position="attributes">
+                    <attribute name="statusbar_visible">draft,submitted,hr_approved,legal_approved,signed,expired,terminated</attribute>
+                </xpath>
+                <xpath expr="//group[@name='top_info_left']" position="inside">
+                    <field name="contract_type_id"/>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Phụ cấp">
+                        <group>
+                            <field name="allowance_ids">
+                                <tree editable="bottom">
+                                    <field name="contract_id" string="Hợp đồng"/>
+                                    <field name="allowance_type_id" string="Loại phụ cấp"/>
+                                    <field name="amount" string="Số tiền" sum="Tổng" widget="monetary"/>
+                                    <field name="is_taxable" string="Tính thuế?"/>
+                                    <field name="note" string="Ghi chú"/>
+                                </tree>
+                            </field>
+                            <field name="total_allowance" string="Tổng phụ cấp" readonly="1" widget="monetary"/>
+                        </group>
+                    </page>
+                    <page string="Điều khoản">
+                        <field name="terms_html" widget="html"/>
+                    </page>
+                    <page string="Tài liệu">
+                        <field name="attachment_ids"/>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="contracts_view_search_inherit" model="ir.ui.view">
+            <field name="name">hr.contract.inherit.list</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <filter name="state_filter" string="Trạng Thái" domain="[]" context="{'group_by':'state'}"/>
+                    <separator/>
+
+                    <filter name="state_draft" string="Nháp" domain="[('state','=','draft')]"/>
+                    <filter name="state_submitted" string="Đã gửi" domain="[('state','=','submitted')]"/>
+                    <filter name="state_hr_approved" string="HR duyệt" domain="[('state','=','hr_approved')]"/>
+                    <filter name="state_legal_approved" string="Pháp lý duyệt"
+                            domain="[('state','=','legal_approved')]"/>
+                    <filter name="state_signed" string="Đã ký" domain="[('state','=','signed')]"/>
+                    <filter name="state_expired" string="Hết hạn" domain="[('state','=','expired')]"/>
+                    <filter name="state_terminated" string="Đã chấm dứt" domain="[('state','=','terminated')]"/>
+                    <separator/>
+
+                    <filter name="group_employee_filter" string="Loại nhân viên" domain="[]"
+                            context="{'group_by':'employee_id'}"/>
+                    <separator/>
+
+                    <filter name="group_contract_type_filter" string="Loại hợp đồng" domain="[]"
+                            context="{'group_by':'contract_type_id'}"/>
+                    <separator/>
+
+                    <filter name="out_of_time" string="Loại sắp hết hạn (30 ngày)"
+                            domain="[('date_end','&lt;=',(context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))]"
+                            help="Hợp đồng sẽ hết hạn trong 30 ngày tới"/>
+
+                    <filter name="da_het_han" string="Hết hạn"
+                            domain="[('date_end','&lt;', context_today().strftime('%Y-%m-%d'))]"
+                            help="Hợp đồng đã quá hạn"/>
+
+                    <filter name="can_duyet" string="Cần duyệt"
+                            domain="[('state','in',['submitted','hr_approved'])]"
+                            help="Hợp đồng đang chờ duyệt"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="contracts_action" model="ir.actions.act_window">
+            <field name="name">Quản lý hồ sơ hợp đồng</field>
+            <field name="res_model">hr.contract</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="contracts_view_search_inherit"/>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first record
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="contracts_management" name="Hợp đồng" parent="hrm_custom_menu_root"
+                  action="contracts_action" sequence="40"/>
+
+    </data>
+</odoo>

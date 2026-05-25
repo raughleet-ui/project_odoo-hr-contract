@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree view -->
+    <record id="view_hr_training_enrollment_tree" model="ir.ui.view">
+        <field name="name">hr.training.enrollment.tree</field>
+        <field name="model">hr.training.enrollment</field>
+        <field name="arch" type="xml">
+            <tree string="Đăng ký đào tạo">
+                <field name="employee_id"/>
+                <field name="program_id"/>
+                <field name="scheduled_date"/>
+                <field name="state" widget="badge"/>
+                <field name="score"/>
+                <field name="completion_date"/>
+                <field name="certificate_issued"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Calendar view -->
+    <record id="view_hr_training_enrollment_calendar" model="ir.ui.view">
+        <field name="name">hr.training.enrollment.calendar</field>
+        <field name="model">hr.training.enrollment</field>
+        <field name="arch" type="xml">
+            <calendar string="Lịch khóa học" date_start="scheduled_date" color="state">
+                <field name="employee_id"/>
+                <field name="program_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_hr_training_enrollment_form" model="ir.ui.view">
+        <field name="name">hr.training.enrollment.form</field>
+        <field name="model">hr.training.enrollment</field>
+        <field name="arch" type="xml">
+            <form string="Đăng ký đào tạo">
+                <header>
+                    <button name="action_confirm" type="object" string="Xác nhận" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_start" type="object" string="Bắt đầu"  invisible="state != 'confirmed'" />
+                    <button name="action_complete" type="object" string="Hoàn thành" invisible="state != 'in_progress'"/>
+                    <button name="action_fail" type="object" string="Không đạt" invisible="state != 'in_progress'"/>
+                    <button name="action_cancel" type="object" string="Hủy" invisible="state not in ['draft','confirmed']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,in_progress,completed,failed,cancelled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id" required="1"/>
+                            <field name="program_id" required="1"/>
+                            <field name="plan_id"/>
+                        </group>
+                        <group>
+                            <field name="scheduled_date"/>
+                            <field name="completion_date"/>
+                            <field name="score"/>
+                            <field name="certificate_issued"/>
+                            <field name="cost_actual"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Phản hồi">
+                            <group>
+                                <field name="trainer_feedback"/>
+                                <field name="employee_feedback"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search view -->
+    <record id="view_hr_training_enrollment_search" model="ir.ui.view">
+        <field name="name">hr.training.enrollment.search</field>
+        <field name="model">hr.training.enrollment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="program_id"/>
+                <filter name="state" string="Trạng thái" domain="[]" context="{'group_by':'state'}"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_by_program" string="Chương trình" context="{'group_by':'program_id'}"/>
+                    <filter name="group_by_employee" string="Nhân viên" context="{'group_by':'employee_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_hr_training_enrollment" model="ir.actions.act_window">
+        <field name="name">Đăng ký đào tạo</field>
+        <field name="res_model">hr.training.enrollment</field>
+        <field name="view_mode">tree,calendar,form</field>
+        <field name="search_view_id" ref="view_hr_training_enrollment_search"/>
+    </record>
+
+
+        <menuitem id="menu_hr_training_enrollment" name="Đăng ký tham gia khóa học" parent="menu_hr_training_root" action="action_hr_training_enrollment" sequence="30"/>
+        <menuitem id="menu_hr_training_enroll_wizard" name="Đăng ký hàng loạt" parent="menu_hr_training_root"
+                  action="action_hr_training_enroll_wizard" sequence="35"
+                  groups="hrm_custom.group_hrm_hr_officer,hrm_custom.group_hrm_hr_manager,hrm_custom.group_hrm_admin"/>
+
+</odoo>
