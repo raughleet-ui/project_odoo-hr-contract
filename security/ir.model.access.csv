@@ -4,6 +4,8 @@ access_employee_user,employee_user,hr.model_hr_employee,hrm_custom.group_hrm_use
 access_employee_manager,employee_manager,hr.model_hr_employee,hrm_custom.group_hrm_manager,1,1,1,0
 access_employee_officer,employee_officer,hr.model_hr_employee,hrm_custom.group_hrm_hr_officer,1,1,1,1
 
+access_hr_resume_line_officer,hr_resume_line_officer,hr_skills.model_hr_resume_line,hrm_custom.group_hrm_hr_officer,1,1,1,1
+
 
 access_contract_manager,contract_manager,hr_contract.model_hr_contract,hrm_custom.group_hrm_manager,1,1,1,0
 access_contract_officer,contract_officer,hr_contract.model_hr_contract,hrm_custom.group_hrm_hr_officer,1,1,1,1
@@ -38,7 +40,6 @@ access_overtime_officer,overtime_officer,hrm_custom.model_hr_overtime_request,hr
 access_leave_balance_report_user,leave_balance_report_user,hrm_custom.model_hr_leave_balance_report,hrm_custom.group_hrm_user,1,0,0,0
 access_leave_balance_report_manager,leave_balance_report_manager,hrm_custom.model_hr_leave_balance_report,hrm_custom.group_hrm_manager,1,0,0,0
 access_leave_balance_report_officer,leave_balance_report_officer,hrm_custom.model_hr_leave_balance_report,hrm_custom.group_hrm_hr_officer,1,0,0,0
-
 
 access_training_program_manager,training_program_manager,hrm_custom.model_hr_training_program,hrm_custom.group_hrm_manager,1,1,1,0
 access_training_program_officer,training_program_officer,hrm_custom.model_hr_training_program,hrm_custom.group_hrm_hr_officer,1,1,1,1
@@ -92,8 +93,10 @@ access_appraisal_admin,appraisal_admin,hrm_custom.model_hr_appraisal,base.group_
 access_appraisal_line_admin,appraisal_line_admin,hrm_custom.model_hr_appraisal_line,base.group_system,1,1,1,1
 access_employee_certificate_admin,employee_certificate_admin,hrm_custom.model_hr_employee_certificate,base.group_system,1,1,1,1
 access_employee_certificate_officer,employee_certificate_officer,hrm_custom.model_hr_employee_certificate,hrm_custom.group_hrm_hr_officer,1,1,1,1
+access_employee_certificate_employee,employee_certificate_employee,hrm_custom.model_hr_employee_certificate,hrm_custom.group_hrm_user,1,0,0,0
 access_department_history_admin,department_history_admin,hrm_custom.model_hr_department_history,base.group_system,1,1,1,1
 access_department_history_officer,department_history_officer,hrm_custom.model_hr_department_history,hrm_custom.group_hrm_hr_officer,1,1,1,1
+access_department_history_employee,department_history_employee,hrm_custom.model_hr_department_history,hrm_custom.group_hrm_user,1,0,0,0
 
 
 
@@ -106,3 +109,13 @@ access_employee_bank_user,employee_bank_user,hrm_custom.model_hr_employee_bank,h
 access_employee_bank_manager,employee_bank_manager,hrm_custom.model_hr_employee_bank,hrm_custom.group_hrm_manager,1,1,1,0
 access_employee_bank_officer,employee_bank_officer,hrm_custom.model_hr_employee_bank,hrm_custom.group_hrm_hr_officer,1,1,1,1
 access_employee_bank_admin,employee_bank_admin,hrm_custom.model_hr_employee_bank,base.group_system,1,1,1,1
+
+
+access_hr_job_officer,hr.job.officer,hr.model_hr_job,hrm_custom.group_hrm_hr_officer,1,1,1,1
+
+
+access_resource_user,resource.user,resource.model_resource_resource,hrm_custom.group_hrm_user,1,0,0,0
+access_resource_manager,resource.manager,resource.model_resource_resource,hrm_custom.group_hrm_manager,1,1,1,0
+access_resource_officer,resource.officer,resource.model_resource_resource,hrm_custom.group_hrm_hr_officer,1,1,1,1
+access_resource_legal,resource.legal,resource.model_resource_resource,hrm_custom.group_hrm_legal,1,1,0,0
+access_resource_admin,resource.admin,resource.model_resource_resource,base.group_system,1,1,1,1

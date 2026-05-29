@@ -24,7 +24,6 @@ Long description of module's purpose
         'wizards/hr_appraisal_create_wizard_view.xml',
         'wizards/hr_training_enroll_wizard_view.xml',
 
-        'views/hrm_menu.xml',
         'views/hr_employee_views.xml',
         'views/hr_contract_views.xml',
         'views/hr_overtime_views.xml',
@@ -34,6 +33,7 @@ Long description of module's purpose
         'views/hr_training_views.xml',
         'views/hr_dashboard_views.xml',
         'views/hr_benefit_views.xml',
+        'views/hrm_menu.xml',
     ],
     'installable': True,
     'application': True,

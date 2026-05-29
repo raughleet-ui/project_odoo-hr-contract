@@ -36,5 +36,5 @@
         </field>
     </record>
 
-    <menuitem id="menu_hr_training_dashboard" name="Dashboard" parent="menu_hr_training_root" action="action_hr_training_dashboard" sequence="40"/>
+<!--    <menuitem id="menu_hr_training_dashboard" name="Dashboard" parent="menu_hr_training_root" action="action_hr_training_dashboard" sequence="40"/>-->
 </odoo>

@@ -7,6 +7,7 @@ class HrOvertimeRequest(models.Model):
     _name = 'hr.overtime.request'
     _description = 'HR Overtime Request'
     _inherit = ['mail.thread', 'mail.activity.mixin']
+    
 
     date = fields.Date(required=True)
     employee_id = fields.Many2one('hr.employee', string='Nhân viên', required=True)

@@ -38,15 +38,23 @@
             </field>
         </record>
 
-        <record id="view_hr_leave_calendar" model="ir.ui.view">
-            <field name="name">hr.leave.request.calender</field>
+<!--        <record id="view_hr_leave_calendar" model="ir.ui.view">-->
+<!--            <field name="name">hr.leave.request.calender</field>-->
+<!--            <field name="model">hr.leave</field>-->
+<!--            <field name="inherit_id" ref="hr_holidays.hr_leave_view_dashboard"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <xpath expr="//calendar" position="inside">-->
+<!--                    <field name="employee_id"/>-->
+<!--                </xpath>-->
+<!--            </field>-->
+<!--        </record>-->
+
+        <record id="view_hr_leave_tree" model="ir.ui.view">
+            <field name="name">hr.leave.tree</field>
             <field name="model">hr.leave</field>
             <field name="inherit_id" ref="hr_holidays.hr_leave_view_dashboard"/>
-            <field name="arch" type="xml">
-                <xpath expr="//calendar" position="inside">
-                    <field name="employee_id"/>
-                </xpath>
-            </field>
+
+
         </record>
 
         <record id="view_hr_leave_summary_pivot" model="ir.ui.view">
@@ -103,10 +111,14 @@
                     <header>
                         <field name="state" widget="statusbar"
                                statusbar_visible="draft,submitted,approved,rejected,done"/>
-                        <button name="action_submitted" string="Nộp đơn" type="object" class="btn-primary" invisible="state != 'draft'"/>
-                        <button name="action_approved" string="Duyệt" type="object" class="btn-success" invisible="state != 'submitted'"/>
-                        <button name="action_rejected" string="Từ chối" type="object" class="btn-danger" invisible="state != 'submitted'"/>
-                        <button name="action_done" string="Hoàn thành" type="object" class="btn-info" invisible="state != 'approved'"/>
+                        <button name="action_submitted" string="Nộp đơn" type="object" class="btn-primary"
+                                invisible="state != 'draft'"/>
+                        <button name="action_approved" string="Duyệt" type="object" class="btn-success"
+                                invisible="state != 'submitted'" groups="hrm_custom.group_hrm_manager"/>
+                        <button name="action_rejected" string="Từ chối" type="object" class="btn-danger"
+                                invisible="state != 'submitted'" groups="hrm_custom.group_hrm_manager"/>
+                        <button name="action_done" string="Hoàn thành" type="object" class="btn-info"
+                                invisible="state != 'approved'" groups="hrm_custom.group_hrm_manager"/>
                     </header>
                     <sheet>
                         <group>
@@ -209,20 +221,6 @@
             <field name="search_view_id" ref="view_hr_leave_balance_report_search"/>
         </record>
 
-        <menuitem id="attendance_and_leave_menu_root" parent="hrm_custom_menu_root" name="Chấm Công &amp; Nghỉ Phép" sequence="41"/>
-
-        <menuitem name="Chấm Công" id="attendance_menu" parent="attendance_and_leave_menu_root"
-                  action="action_hr_attendance_extend" sequence="12"/>
-
-        <menuitem name="Nghỉ phép" id="leave_menu" parent="attendance_and_leave_menu_root"
-                  action="action_hr_leave_calendar" sequence="10"/>
-        <menuitem name="Thống kê nghỉ phép" id="leave_summary_menu" parent="attendance_and_leave_menu_root"
-                  action="action_hr_leave_summary_pivot" sequence="11"/>
-        <menuitem name="Số dư nghỉ phép" id="leave_balance_report_menu" parent="attendance_and_leave_menu_root"
-                  action="action_hr_leave_balance_report" sequence="12"/>
-
-        <menuitem id="overtime_menu" name="Tăng ca" parent="attendance_and_leave_menu_root" sequence="21"
-                  action="action_hr_overtime"/>
 
     </data>
 </odoo>

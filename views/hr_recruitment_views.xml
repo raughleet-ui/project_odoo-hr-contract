@@ -100,11 +100,4 @@
         <field name="view_mode">tree,calendar,form</field>
         <field name="search_view_id" ref="view_hr_training_enrollment_search"/>
     </record>
-
-
-        <menuitem id="menu_hr_training_enrollment" name="Đăng ký tham gia khóa học" parent="menu_hr_training_root" action="action_hr_training_enrollment" sequence="30"/>
-        <menuitem id="menu_hr_training_enroll_wizard" name="Đăng ký hàng loạt" parent="menu_hr_training_root"
-                  action="action_hr_training_enroll_wizard" sequence="35"
-                  groups="hrm_custom.group_hrm_hr_officer,hrm_custom.group_hrm_hr_manager,hrm_custom.group_hrm_admin"/>
-
 </odoo>

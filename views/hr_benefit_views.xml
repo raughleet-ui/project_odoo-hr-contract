@@ -205,9 +205,4 @@
         </field>
     </record>
 
-    <!-- Các menu con -->
-    <menuitem id="menu_hr_benefit_plan" name="Gói phúc lợi" parent="menu_hr_benefit_root"
-              action="action_hr_benefit_plan" sequence="10"/>
-    <menuitem id="menu_hr_benefit_enrollment" name="Đăng ký phúc lợi" parent="menu_hr_benefit_root"
-              action="action_hr_benefit_enrollment" sequence="20"/>
 </odoo>

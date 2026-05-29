@@ -106,8 +106,5 @@
             </field>
         </record>
 
-        <menuitem id="contracts_management" name="Hợp đồng" parent="hrm_custom_menu_root"
-                  action="contracts_action" sequence="40"/>
-
     </data>
 </odoo>

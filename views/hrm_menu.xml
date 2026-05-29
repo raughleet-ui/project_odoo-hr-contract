@@ -6,11 +6,56 @@
                 web_icon="hrm_custom,static/description/icon.png"
                 sequence="10"/>
 
-        <menuitem id="menu_hr_training_root" name="Quản lý đào tạo nhân sự" parent="hrm_custom_menu_root" sequence="10" />
+        <menuitem id="menu_hr_training_root" name="Quản lý đào tạo nhân sự" parent="hrm_custom_menu_root"
+                  sequence="10"/>
 
         <menuitem id="menu_hr_appraisal_root" name="Đánh giá hiệu suất" parent="hrm_custom_menu_root" sequence="50"/>
 
         <menuitem id="menu_hr_benefit_root" name="Phúc lợi &amp; Bảo hiểm" parent="hrm_custom_menu_root" sequence="60"/>
 
+        <menuitem id="menu_hr_appraisal_cycle" name="Chu kỳ đánh giá" parent="menu_hr_appraisal_root"
+                  action="action_hr_appraisal_cycle" sequence="10"/>
+        <menuitem id="menu_hr_appraisal" name="Phiếu đánh giá" parent="menu_hr_appraisal_root"
+                  action="action_hr_appraisal" sequence="20"/>
+
+        <menuitem id="menu_hr_benefit_plan" name="Gói phúc lợi" parent="menu_hr_benefit_root"
+                  action="action_hr_benefit_plan" sequence="10"/>
+        <menuitem id="menu_hr_benefit_enrollment" name="Đăng ký phúc lợi" parent="menu_hr_benefit_root"
+                  action="action_hr_benefit_enrollment" sequence="20"/>
+
+        <menuitem id="contracts_management" name="Hợp đồng" parent="hrm_custom_menu_root"
+                  action="contracts_action" sequence="40" groups="hrm_custom.group_hrm_hr_officer,hrm_custom.group_hrm_legal"/>
+
+        <menuitem id="menu_hr_training_dashboard" name="Dashboard" parent="menu_hr_training_root"
+                  action="action_hr_training_dashboard" sequence="40"/>
+
+        <menuitem id="menu_hr_kpi" name="Danh mục KPI" parent="menu_hr_appraisal_root" action="action_hr_kpi"
+                  sequence="30"/>
+
+        <menuitem id="attendance_and_leave_menu_root" parent="hrm_custom_menu_root" name="Chấm Công &amp; Nghỉ Phép"
+                  sequence="41"/>
+
+        <menuitem name="Chấm Công" id="attendance_menu" parent="attendance_and_leave_menu_root"
+                  action="action_hr_attendance_extend" sequence="12"/>
+
+        <menuitem name="Nghỉ phép" id="leave_menu" parent="attendance_and_leave_menu_root"
+                  action="action_hr_leave_calendar" sequence="10"/>
+        <menuitem name="Thống kê nghỉ phép" id="leave_summary_menu" parent="attendance_and_leave_menu_root"
+                  action="action_hr_leave_summary_pivot" sequence="11"/>
+        <menuitem name="Số dư nghỉ phép" id="leave_balance_report_menu" parent="attendance_and_leave_menu_root"
+                  action="action_hr_leave_balance_report" sequence="12"/>
+
+        <menuitem id="overtime_menu" name="Tăng ca" parent="attendance_and_leave_menu_root" sequence="21"
+                  action="action_hr_overtime"/>
+
+        <menuitem id="menu_hr_training_enrollment" name="Đăng ký tham gia khóa học" parent="menu_hr_training_root"
+                  action="action_hr_training_enrollment" sequence="30"/>
+        <menuitem id="menu_hr_training_enroll_wizard" name="Đăng ký hàng loạt" parent="menu_hr_training_root"
+                  action="action_hr_training_enroll_wizard" sequence="35"
+                  groups="hrm_custom.group_hrm_hr_officer,hrm_custom.group_hrm_hr_manager,hrm_custom.group_hrm_admin"/>
+        <menuitem id="menu_hr_training_program" name="Chương trình đào tạo" parent="menu_hr_training_root"
+                  action="action_hr_training_program" sequence="10"/>
+        <menuitem id="menu_hr_training_plan" name="Kế hoạch đào tạo " parent="menu_hr_training_root"
+                  action="action_hr_training_plan" sequence="20"/>
     </data>
 </odoo>

@@ -214,7 +214,4 @@
         <field name="view_mode">tree,form,pivot,graph</field>
         <field name="search_view_id" ref="view_hr_appraisal_search"/>
     </record>
-
-    <menuitem id="menu_hr_appraisal_cycle" name="Chu kỳ đánh giá" parent="menu_hr_appraisal_root" action="action_hr_appraisal_cycle" sequence="10"/>
-    <menuitem id="menu_hr_appraisal" name="Phiếu đánh giá" parent="menu_hr_appraisal_root" action="action_hr_appraisal" sequence="20"/>
 </odoo>

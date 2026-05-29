@@ -54,5 +54,4 @@
         <field name="search_view_id" ref="view_hr_kpi_search"/>
     </record>
 
-    <menuitem id="menu_hr_kpi" name="Danh mục KPI" parent="menu_hr_appraisal_root" action="action_hr_kpi" sequence="30"/>
 </odoo>

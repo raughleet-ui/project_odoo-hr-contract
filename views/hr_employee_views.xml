@@ -7,12 +7,20 @@
             <field name="arch" type="xml">
                 <!-- Cấu trúc xpath vì nhiều thuộc tính lồng và phức tạp nên cần vị trí chính xác -->
                 <xpath expr="//header" position="inside">
-                    <field name="profile_state" widget="statusbar" statusbar_visible="draft,active,suspended,resigned" readonly="1"/>
+                    <field name="profile_state" widget="statusbar" statusbar_visible="draft,active,suspended,resigned"
+                           readonly="1"/>
 
-                    <button name="action_confirm" type="object" string="Xác nhận" class="btn-primary" invisible="profile_state != 'draft'"/>
-                    <button name="action_suspend" type="object" string="Đình chỉ" class="btn-warning" invisible="profile_state != 'active'"/>
-                    <button name="action_restore" type="object" string="Phục hồi" class="btn-success" invisible="profile_state != 'suspended'"/>
-                    <button name="action_resign" type="object" string="Nghỉ việc" class="btn-danger" invisible="profile_state == 'resigned'"/>
+                    <button name="action_confirm" type="object" string="Xác nhận" class="btn-primary"
+                            invisible="profile_state != 'draft'" groups="hrm_custom.group_hrm_hr_officer"/>
+                    <button name="action_suspend" type="object" string="Đình chỉ" class="btn-warning"
+                            invisible="profile_state != 'active'" groups="hrm_custom.group_hrm_hr_officer"/>
+                    <button name="action_restore" type="object" string="Phục hồi" class="btn-success"
+                            invisible="profile_state != 'suspended'" groups="hrm_custom.group_hrm_hr_officer"/>
+                    <button name="action_resign" type="object" string="Nghỉ việc" class="btn-danger"
+                            invisible="profile_state == 'resigned'" groups="hrm_custom.group_hrm_hr_officer"/>
+                </xpath>
+                <xpath expr="//button[@name='%(hr.plan_wizard_action)d']" position="attributes">
+                    <attribute name="groups">hrm_custom.group_hrm_hr_officer</attribute>
                 </xpath>
                 <xpath expr="//notebook" position="inside">
                     <page string="Thông tin cơ bản" name="basic_info_page">
@@ -51,11 +59,12 @@
                             </tree>
                         </field>
                     </page>
-                    <page string="Ghi chú nội bộ" name="internal_note_page" groups="hrm_custom.group_hrm_hr_officer,hrm_custom.group_hrm_manager,hrm_custom.group_hrm_admin">
+                    <page string="Ghi chú nội bộ" name="internal_note_page"
+                          groups="hrm_custom.group_hrm_hr_officer,hrm_custom.group_hrm_manager,hrm_custom.group_hrm_admin">
                         <field name="note_internal" widget="html"/>
                     </page>
                 </xpath>
-<!--                &lt;!&ndash; chèn vào trong page name public chọn sau group string = location để tránh lỗi nếu dùng position inside    &ndash;&gt;-->
+                <!--                &lt;!&ndash; chèn vào trong page name public chọn sau group string = location để tránh lỗi nếu dùng position inside    &ndash;&gt;-->
                 <xpath expr="//page[@name='public']//field[@name='tz']" position="after">
                     <group string="Thông tin công việc" name="job_info_page">
                         <field name="department_id" string="phòng ban"/>
@@ -71,13 +80,6 @@
                         <field name="emergency_contact_ids" string="Liên hệ khẩn cấp"/>
                         <field name="bank_account_ids" string="Tài khoản ngân hàng"/>
                     </group>
-                </xpath>
-
-                <xpath expr="//sheet" position="after">
-                    <div class="oe_chatter">
-                        <field name="message_follower_ids" groups="base.group_user"/>
-                        <field name="message_ids"/>
-                    </div>
                 </xpath>
             </field>
         </record>
@@ -112,19 +114,25 @@
             <field name="model">hr.employee</field>
             <field name="inherit_id" ref="hr.view_employee_filter"/>
             <field name="arch" type="xml">
-<!--                chèn lọc profile state sau filter name=inactive-->
+                <!--                chèn lọc profile state sau filter name=inactive-->
                 <xpath expr="//filter[@name='inactive']" position="after">
                     <separator/>
-                    <filter name="filter_state_draft" string="Lọc theo trạng thái Nháp" domain="[('profile_state','=','draft')]"/>
-                    <filter name="filter_state_active" string="Lọc theo trạng thái trong việc" domain="[('profile_state','=','active')]"/>
-                    <filter name="filter_state_suspended" string="Lọc theo Dừng hoạt động" domain="[('profile_state','=','suspended')]"/>
-                    <filter name="filter_state_resigned" string="Lọc theo Nghỉ" domain="[('profile_state','=','resigned')]"/>
+                    <filter name="filter_state_draft" string="Lọc theo trạng thái Nháp"
+                            domain="[('profile_state','=','draft')]"/>
+                    <filter name="filter_state_active" string="Lọc theo trạng thái trong việc"
+                            domain="[('profile_state','=','active')]"/>
+                    <filter name="filter_state_suspended" string="Lọc theo Dừng hoạt động"
+                            domain="[('profile_state','=','suspended')]"/>
+                    <filter name="filter_state_resigned" string="Lọc theo Nghỉ"
+                            domain="[('profile_state','=','resigned')]"/>
                 </xpath>
-<!--                chèn lọc filter_department ngay sau lọc cho profile state hoàn thành-->
+                <!--                chèn lọc filter_department ngay sau lọc cho profile state hoàn thành-->
                 <xpath expr="//filter[@name='filter_state_resigned']" position="after">
-                    <filter name="filter_department" string="Lọc phòng ban" domain="[('department_id','=?','department_id')]" context="{'department_id':'department_id'}"/>
+                    <filter name="filter_department" string="Lọc phòng ban"
+                            domain="[('department_id','=?','department_id')]"
+                            context="{'department_id':'department_id'}"/>
                 </xpath>
-<!--                 nhóm group_department đã có trong hr_employee_views nên chỉ cần làm nhóm theo công việc   -->
+                <!--                 nhóm group_department đã có trong hr_employee_views nên chỉ cần làm nhóm theo công việc   -->
                 <xpath expr="//filter[@name='group_department']" position="after">
                     <separator/>
                     <filter name="group_job" string="Nhóm theo công việc" context="{'group_by':'job_id'}"/>

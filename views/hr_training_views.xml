@@ -175,7 +175,5 @@
 
 
     <!-- Menu con -->
-    <menuitem id="menu_hr_training_program" name="Chương trình đào tạo" parent="menu_hr_training_root" action="action_hr_training_program" sequence="10"/>
-    <menuitem id="menu_hr_training_plan" name="Kế hoạch đào tạo " parent="menu_hr_training_root" action="action_hr_training_plan" sequence="20"/>
 
 </odoo>
